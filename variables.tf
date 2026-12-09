@@ -10,6 +10,10 @@ Optional:
             - log_group_arn (required)
         - filters (optional, block):
             - qsp_threshold (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -23,6 +27,11 @@ EOT
         qsp_threshold = number
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
